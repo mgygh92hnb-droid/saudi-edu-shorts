@@ -47,3 +47,9 @@ reference) against their previews. «Jeddawi – Calm, Confident, and Deep» (`y
 professional voice) scored 0.76; the next best 0.52. Our audition on `eleven_multilingual_v2` at speed 1.15
 scored 0.72, on `eleven_v3` only 0.55 → multilingual_v2 is now the default model, v3 the fallback.
 Reference pace is 2.3–2.7 words/s; tune `voice_settings.speed` (max 1.2) before atempo.
+
+## L-017 · ElevenLabs pauses are 3× the reference's → tighten in post
+pdr-dent came back at 1.98 words/s with 17 pauses > 0.3 s (9.4 s total); the reference channel has none.
+`tools/voice/tighten.py <slug> --max-gap 0.2 --tempo 1.08` cuts each long gap to 0.2 s (10 ms crossfades), applies a
+pitch-preserving tempo, and shifts words.json exactly → 53.6 s, 2.37 words/s, WER unchanged. Originals kept as
+voice.orig.wav / words.orig.json. Whisper word starts are biased early by ~0.2 s, so check timings against a baseline.

@@ -1,0 +1,891 @@
+[
+ {
+  "text": "صدمك",
+  "startMs": 0,
+  "endMs": 376,
+  "timestampMs": 188,
+  "confidence": 1
+ },
+ {
+  "text": " واحد",
+  "startMs": 430,
+  "endMs": 645,
+  "timestampMs": 537,
+  "confidence": 1
+ },
+ {
+  "text": " من",
+  "startMs": 688,
+  "endMs": 753,
+  "timestampMs": 720,
+  "confidence": 1
+ },
+ {
+  "text": " ورا،",
+  "startMs": 795,
+  "endMs": 1150,
+  "timestampMs": 972,
+  "confidence": 1
+ },
+ {
+  "text": " ونزلت",
+  "startMs": 1335,
+  "endMs": 1690,
+  "timestampMs": 1512,
+  "confidence": 1
+ },
+ {
+  "text": " معصّب",
+  "startMs": 1744,
+  "endMs": 2163,
+  "timestampMs": 1953,
+  "confidence": 1
+ },
+ {
+  "text": " وعطيته",
+  "startMs": 2348,
+  "endMs": 2768,
+  "timestampMs": 2557,
+  "confidence": 1
+ },
+ {
+  "text": " كف…",
+  "startMs": 2810,
+  "endMs": 3262,
+  "timestampMs": 3036,
+  "confidence": 1
+ },
+ {
+  "text": " فتدق",
+  "startMs": 3447,
+  "endMs": 3802,
+  "timestampMs": 3624,
+  "confidence": 1
+ },
+ {
+  "text": " على",
+  "startMs": 3856,
+  "endMs": 3942,
+  "timestampMs": 3898,
+  "confidence": 1
+ },
+ {
+  "text": " نجم،",
+  "startMs": 4006,
+  "endMs": 4382,
+  "timestampMs": 4194,
+  "confidence": 1
+ },
+ {
+  "text": " ويجي",
+  "startMs": 4522,
+  "endMs": 4737,
+  "timestampMs": 4630,
+  "confidence": 1
+ },
+ {
+  "text": " المندوب،",
+  "startMs": 4758,
+  "endMs": 5393,
+  "timestampMs": 5075,
+  "confidence": 1
+ },
+ {
+  "text": " والحادث",
+  "startMs": 5578,
+  "endMs": 6061,
+  "timestampMs": 5819,
+  "confidence": 1
+ },
+ {
+  "text": " واضح",
+  "startMs": 6115,
+  "endMs": 6427,
+  "timestampMs": 6270,
+  "confidence": 1
+ },
+ {
+  "text": " إن",
+  "startMs": 6459,
+  "endMs": 6567,
+  "timestampMs": 6513,
+  "confidence": 1
+ },
+ {
+  "text": " الغلط",
+  "startMs": 6609,
+  "endMs": 6921,
+  "timestampMs": 6765,
+  "confidence": 1
+ },
+ {
+  "text": " عليه.",
+  "startMs": 6996,
+  "endMs": 7297,
+  "timestampMs": 7146,
+  "confidence": 1
+ },
+ {
+  "text": " بس",
+  "startMs": 7482,
+  "endMs": 7655,
+  "timestampMs": 7569,
+  "confidence": 1
+ },
+ {
+  "text": " المشكلة؟",
+  "startMs": 7698,
+  "endMs": 8354,
+  "timestampMs": 8026,
+  "confidence": 1
+ },
+ {
+  "text": " نجم",
+  "startMs": 8539,
+  "endMs": 8871,
+  "timestampMs": 8705,
+  "confidence": 1
+ },
+ {
+  "text": " حط",
+  "startMs": 9056,
+  "endMs": 9271,
+  "timestampMs": 9164,
+  "confidence": 1
+ },
+ {
+  "text": " الغلط",
+  "startMs": 9325,
+  "endMs": 9616,
+  "timestampMs": 9470,
+  "confidence": 1
+ },
+ {
+  "text": " عليك",
+  "startMs": 9669,
+  "endMs": 9863,
+  "timestampMs": 9766,
+  "confidence": 1
+ },
+ {
+  "text": " بسبب",
+  "startMs": 9917,
+  "endMs": 10239,
+  "timestampMs": 10078,
+  "confidence": 1
+ },
+ {
+  "text": " الكف.",
+  "startMs": 10271,
+  "endMs": 10701,
+  "timestampMs": 10486,
+  "confidence": 1
+ },
+ {
+  "text": " فتخلّص",
+  "startMs": 10841,
+  "endMs": 11304,
+  "timestampMs": 11072,
+  "confidence": 1
+ },
+ {
+  "text": " من",
+  "startMs": 11346,
+  "endMs": 11421,
+  "timestampMs": 11383,
+  "confidence": 1
+ },
+ {
+  "text": " السالفة،",
+  "startMs": 11454,
+  "endMs": 12078,
+  "timestampMs": 11766,
+  "confidence": 1
+ },
+ {
+  "text": " وتروح",
+  "startMs": 12174,
+  "endMs": 12475,
+  "timestampMs": 12324,
+  "confidence": 1
+ },
+ {
+  "text": " للصناعية",
+  "startMs": 12507,
+  "endMs": 13013,
+  "timestampMs": 12760,
+  "confidence": 1
+ },
+ {
+  "text": " تصلّح",
+  "startMs": 13034,
+  "endMs": 13303,
+  "timestampMs": 13169,
+  "confidence": 1
+ },
+ {
+  "text": " سيارتك.",
+  "startMs": 13356,
+  "endMs": 14002,
+  "timestampMs": 13679,
+  "confidence": 1
+ },
+ {
+  "text": " يقولون",
+  "startMs": 14142,
+  "endMs": 14420,
+  "timestampMs": 14281,
+  "confidence": 1
+ },
+ {
+  "text": " لك:",
+  "startMs": 14453,
+  "endMs": 14765,
+  "timestampMs": 14608,
+  "confidence": 1
+ },
+ {
+  "text": " نفك",
+  "startMs": 14905,
+  "endMs": 15152,
+  "timestampMs": 15028,
+  "confidence": 1
+ },
+ {
+  "text": " القطعة،",
+  "startMs": 15217,
+  "endMs": 15797,
+  "timestampMs": 15506,
+  "confidence": 1
+ },
+ {
+  "text": " ونحط",
+  "startMs": 15905,
+  "endMs": 16238,
+  "timestampMs": 16071,
+  "confidence": 1
+ },
+ {
+  "text": " معجون،",
+  "startMs": 16313,
+  "endMs": 16829,
+  "timestampMs": 16570,
+  "confidence": 1
+ },
+ {
+  "text": " ونرشّها",
+  "startMs": 16969,
+  "endMs": 17484,
+  "timestampMs": 17226,
+  "confidence": 1
+ },
+ {
+  "text": " دهان،",
+  "startMs": 17549,
+  "endMs": 17979,
+  "timestampMs": 17764,
+  "confidence": 1
+ },
+ {
+  "text": " وترجع",
+  "startMs": 18086,
+  "endMs": 18506,
+  "timestampMs": 18295,
+  "confidence": 1
+ },
+ {
+  "text": " زي",
+  "startMs": 18570,
+  "endMs": 18699,
+  "timestampMs": 18634,
+  "confidence": 1
+ },
+ {
+  "text": " الجديدة.",
+  "startMs": 18720,
+  "endMs": 19301,
+  "timestampMs": 19010,
+  "confidence": 1
+ },
+ {
+  "text": " بس",
+  "startMs": 19486,
+  "endMs": 19680,
+  "timestampMs": 19582,
+  "confidence": 1
+ },
+ {
+  "text": " المشكلة؟",
+  "startMs": 19733,
+  "endMs": 20411,
+  "timestampMs": 20072,
+  "confidence": 1
+ },
+ {
+  "text": " زي",
+  "startMs": 20596,
+  "endMs": 20769,
+  "timestampMs": 20682,
+  "confidence": 1
+ },
+ {
+  "text": " الجديدة…",
+  "startMs": 20801,
+  "endMs": 21349,
+  "timestampMs": 21075,
+  "confidence": 1
+ },
+ {
+  "text": " مو",
+  "startMs": 21414,
+  "endMs": 21532,
+  "timestampMs": 21472,
+  "confidence": 1
+ },
+ {
+  "text": " جديدة.",
+  "startMs": 21596,
+  "endMs": 22102,
+  "timestampMs": 21849,
+  "confidence": 1
+ },
+ {
+  "text": " أول",
+  "startMs": 22242,
+  "endMs": 22532,
+  "timestampMs": 22386,
+  "confidence": 1
+ },
+ {
+  "text": " ما",
+  "startMs": 22596,
+  "endMs": 22660,
+  "timestampMs": 22628,
+  "confidence": 1
+ },
+ {
+  "text": " تجي",
+  "startMs": 22714,
+  "endMs": 22886,
+  "timestampMs": 22800,
+  "confidence": 1
+ },
+ {
+  "text": " تبيعها،",
+  "startMs": 22919,
+  "endMs": 23434,
+  "timestampMs": 23176,
+  "confidence": 1
+ },
+ {
+  "text": " يطلّع",
+  "startMs": 23553,
+  "endMs": 23961,
+  "timestampMs": 23757,
+  "confidence": 1
+ },
+ {
+  "text": " المشتري",
+  "startMs": 23982,
+  "endMs": 24413,
+  "timestampMs": 24197,
+  "confidence": 1
+ },
+ {
+  "text": " جهاز",
+  "startMs": 24488,
+  "endMs": 24757,
+  "timestampMs": 24622,
+  "confidence": 1
+ },
+ {
+  "text": " صغير،",
+  "startMs": 24789,
+  "endMs": 25262,
+  "timestampMs": 25025,
+  "confidence": 1
+ },
+ {
+  "text": " يمرّره",
+  "startMs": 25381,
+  "endMs": 25843,
+  "timestampMs": 25611,
+  "confidence": 1
+ },
+ {
+  "text": " على",
+  "startMs": 25885,
+  "endMs": 25993,
+  "timestampMs": 25939,
+  "confidence": 1
+ },
+ {
+  "text": " الباب،",
+  "startMs": 26025,
+  "endMs": 26488,
+  "timestampMs": 26257,
+  "confidence": 1
+ },
+ {
+  "text": " ويقول",
+  "startMs": 26595,
+  "endMs": 26929,
+  "timestampMs": 26762,
+  "confidence": 1
+ },
+ {
+  "text": " لك:",
+  "startMs": 26961,
+  "endMs": 27305,
+  "timestampMs": 27132,
+  "confidence": 1
+ },
+ {
+  "text": " هذي",
+  "startMs": 27444,
+  "endMs": 27638,
+  "timestampMs": 27541,
+  "confidence": 1
+ },
+ {
+  "text": " مرشوشة.",
+  "startMs": 27670,
+  "endMs": 28240,
+  "timestampMs": 27955,
+  "confidence": 1
+ },
+ {
+  "text": " وينزل",
+  "startMs": 28425,
+  "endMs": 28844,
+  "timestampMs": 28634,
+  "confidence": 1
+ },
+ {
+  "text": " سعرها.",
+  "startMs": 28898,
+  "endMs": 29371,
+  "timestampMs": 29134,
+  "confidence": 1
+ },
+ {
+  "text": " طيب",
+  "startMs": 29557,
+  "endMs": 29707,
+  "timestampMs": 29632,
+  "confidence": 1
+ },
+ {
+  "text": " كيف",
+  "startMs": 29739,
+  "endMs": 29869,
+  "timestampMs": 29804,
+  "confidence": 1
+ },
+ {
+  "text": " تصلّح",
+  "startMs": 29900,
+  "endMs": 30233,
+  "timestampMs": 30067,
+  "confidence": 1
+ },
+ {
+  "text": " الصدمة",
+  "startMs": 30266,
+  "endMs": 30588,
+  "timestampMs": 30427,
+  "confidence": 1
+ },
+ {
+  "text": " بدون",
+  "startMs": 30632,
+  "endMs": 30846,
+  "timestampMs": 30739,
+  "confidence": 1
+ },
+ {
+  "text": " ما",
+  "startMs": 30879,
+  "endMs": 30944,
+  "timestampMs": 30911,
+  "confidence": 1
+ },
+ {
+  "text": " تلمس",
+  "startMs": 30997,
+  "endMs": 31255,
+  "timestampMs": 31126,
+  "confidence": 1
+ },
+ {
+  "text": " الدهان؟",
+  "startMs": 31298,
+  "endMs": 31814,
+  "timestampMs": 31556,
+  "confidence": 1
+ },
+ {
+  "text": " الحديد",
+  "startMs": 31999,
+  "endMs": 32397,
+  "timestampMs": 32198,
+  "confidence": 1
+ },
+ {
+  "text": " اللي",
+  "startMs": 32430,
+  "endMs": 32547,
+  "timestampMs": 32488,
+  "confidence": 1
+ },
+ {
+  "text": " انضغط",
+  "startMs": 32569,
+  "endMs": 32934,
+  "timestampMs": 32751,
+  "confidence": 1
+ },
+ {
+  "text": " ما",
+  "startMs": 33120,
+  "endMs": 33270,
+  "timestampMs": 33195,
+  "confidence": 1
+ },
+ {
+  "text": " انكسر…",
+  "startMs": 33291,
+  "endMs": 33829,
+  "timestampMs": 33559,
+  "confidence": 1
+ },
+ {
+  "text": " هو",
+  "startMs": 34014,
+  "endMs": 34165,
+  "timestampMs": 34089,
+  "confidence": 1
+ },
+ {
+  "text": " بس",
+  "startMs": 34240,
+  "endMs": 34401,
+  "timestampMs": 34320,
+  "confidence": 1
+ },
+ {
+  "text": " انثنى.",
+  "startMs": 34466,
+  "endMs": 34949,
+  "timestampMs": 34707,
+  "confidence": 1
+ },
+ {
+  "text": " فنجيك",
+  "startMs": 35134,
+  "endMs": 35521,
+  "timestampMs": 35328,
+  "confidence": 1
+ },
+ {
+  "text": " لين",
+  "startMs": 35597,
+  "endMs": 35780,
+  "timestampMs": 35688,
+  "confidence": 1
+ },
+ {
+  "text": " عند",
+  "startMs": 35812,
+  "endMs": 35931,
+  "timestampMs": 35871,
+  "confidence": 1
+ },
+ {
+  "text": " باب",
+  "startMs": 35973,
+  "endMs": 36134,
+  "timestampMs": 36054,
+  "confidence": 1
+ },
+ {
+  "text": " بيتك،",
+  "startMs": 36178,
+  "endMs": 36747,
+  "timestampMs": 36462,
+  "confidence": 1
+ },
+ {
+  "text": " نلصق",
+  "startMs": 36932,
+  "endMs": 37276,
+  "timestampMs": 37104,
+  "confidence": 1
+ },
+ {
+  "text": " على",
+  "startMs": 37320,
+  "endMs": 37416,
+  "timestampMs": 37368,
+  "confidence": 1
+ },
+ {
+  "text": " الصدمة",
+  "startMs": 37438,
+  "endMs": 37793,
+  "timestampMs": 37615,
+  "confidence": 1
+ },
+ {
+  "text": " قطع",
+  "startMs": 37825,
+  "endMs": 38082,
+  "timestampMs": 37954,
+  "confidence": 1
+ },
+ {
+  "text": " شفط،",
+  "startMs": 38180,
+  "endMs": 38674,
+  "timestampMs": 38427,
+  "confidence": 1
+ },
+ {
+  "text": " ونسحب",
+  "startMs": 38859,
+  "endMs": 39225,
+  "timestampMs": 39042,
+  "confidence": 1
+ },
+ {
+  "text": " الحديد",
+  "startMs": 39257,
+  "endMs": 39601,
+  "timestampMs": 39429,
+  "confidence": 1
+ },
+ {
+  "text": " شوي",
+  "startMs": 39645,
+  "endMs": 39849,
+  "timestampMs": 39746,
+  "confidence": 1
+ },
+ {
+  "text": " شوي.",
+  "startMs": 39881,
+  "endMs": 40321,
+  "timestampMs": 40101,
+  "confidence": 1
+ },
+ {
+  "text": " ومن",
+  "startMs": 40507,
+  "endMs": 40711,
+  "timestampMs": 40608,
+  "confidence": 1
+ },
+ {
+  "text": " ورا",
+  "startMs": 40744,
+  "endMs": 40958,
+  "timestampMs": 40851,
+  "confidence": 1
+ },
+ {
+  "text": " نضغط",
+  "startMs": 40991,
+  "endMs": 41227,
+  "timestampMs": 41108,
+  "confidence": 1
+ },
+ {
+  "text": " بأدوات",
+  "startMs": 41270,
+  "endMs": 41721,
+  "timestampMs": 41495,
+  "confidence": 1
+ },
+ {
+  "text": " رفيعة،",
+  "startMs": 41765,
+  "endMs": 42356,
+  "timestampMs": 42060,
+  "confidence": 1
+ },
+ {
+  "text": " ونراقب",
+  "startMs": 42495,
+  "endMs": 42957,
+  "timestampMs": 42726,
+  "confidence": 1
+ },
+ {
+  "text": " انعكاس",
+  "startMs": 43001,
+  "endMs": 43377,
+  "timestampMs": 43189,
+  "confidence": 1
+ },
+ {
+  "text": " الضوء",
+  "startMs": 43420,
+  "endMs": 43668,
+  "timestampMs": 43544,
+  "confidence": 1
+ },
+ {
+  "text": " على",
+  "startMs": 43689,
+  "endMs": 43818,
+  "timestampMs": 43753,
+  "confidence": 1
+ },
+ {
+  "text": " اللوح",
+  "startMs": 43850,
+  "endMs": 44162,
+  "timestampMs": 44006,
+  "confidence": 1
+ },
+ {
+  "text": " لين",
+  "startMs": 44226,
+  "endMs": 44420,
+  "timestampMs": 44322,
+  "confidence": 1
+ },
+ {
+  "text": " يصير",
+  "startMs": 44463,
+  "endMs": 44720,
+  "timestampMs": 44592,
+  "confidence": 1
+ },
+ {
+  "text": " مستوي",
+  "startMs": 44753,
+  "endMs": 45130,
+  "timestampMs": 44941,
+  "confidence": 1
+ },
+ {
+  "text": " تماماً.",
+  "startMs": 45172,
+  "endMs": 45656,
+  "timestampMs": 45414,
+  "confidence": 1
+ },
+ {
+  "text": " لا",
+  "startMs": 45841,
+  "endMs": 45959,
+  "timestampMs": 45900,
+  "confidence": 1
+ },
+ {
+  "text": " معجون،",
+  "startMs": 46002,
+  "endMs": 46561,
+  "timestampMs": 46282,
+  "confidence": 1
+ },
+ {
+  "text": " ولا",
+  "startMs": 46701,
+  "endMs": 46916,
+  "timestampMs": 46808,
+  "confidence": 1
+ },
+ {
+  "text": " رش،",
+  "startMs": 46970,
+  "endMs": 47399,
+  "timestampMs": 47184,
+  "confidence": 1
+ },
+ {
+  "text": " والدهان",
+  "startMs": 47539,
+  "endMs": 47937,
+  "timestampMs": 47738,
+  "confidence": 1
+ },
+ {
+  "text": " الأصلي",
+  "startMs": 47970,
+  "endMs": 48453,
+  "timestampMs": 48211,
+  "confidence": 1
+ },
+ {
+  "text": " ما",
+  "startMs": 48638,
+  "endMs": 48788,
+  "timestampMs": 48713,
+  "confidence": 1
+ },
+ {
+  "text": " ينلمس…",
+  "startMs": 48820,
+  "endMs": 49508,
+  "timestampMs": 49164,
+  "confidence": 1
+ },
+ {
+  "text": " وترجع",
+  "startMs": 49694,
+  "endMs": 50177,
+  "timestampMs": 49935,
+  "confidence": 1
+ },
+ {
+  "text": " سيارتك",
+  "startMs": 50231,
+  "endMs": 50661,
+  "timestampMs": 50445,
+  "confidence": 1
+ },
+ {
+  "text": " وكالة.",
+  "startMs": 50694,
+  "endMs": 51198,
+  "timestampMs": 50945,
+  "confidence": 1
+ },
+ {
+  "text": " تواصل",
+  "startMs": 51383,
+  "endMs": 51738,
+  "timestampMs": 51560,
+  "confidence": 1
+ },
+ {
+  "text": " معنا،",
+  "startMs": 51760,
+  "endMs": 52201,
+  "timestampMs": 51981,
+  "confidence": 1
+ },
+ {
+  "text": " ونجيك",
+  "startMs": 52319,
+  "endMs": 52652,
+  "timestampMs": 52485,
+  "confidence": 1
+ },
+ {
+  "text": " لين",
+  "startMs": 52728,
+  "endMs": 52857,
+  "timestampMs": 52792,
+  "confidence": 1
+ },
+ {
+  "text": " بيتك.",
+  "startMs": 52910,
+  "endMs": 53545,
+  "timestampMs": 53227,
+  "confidence": 1
+ }
+]

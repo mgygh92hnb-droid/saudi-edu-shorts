@@ -24,6 +24,7 @@ Send research summary + script. Nothing paid happens before this approval.
   `eleven_multilingual_v2`, speed 1.15 (config/production.json; see LESSONS L-016). Re-audition only if the client asks.
 - Cost check: `tools/voice/tts.py <slug>` prints characters + estimated credits and stops.
 - Run: `tools/voice/tts.py <slug> --approved` → voice.mp3/.wav + alignment.json (cached by content hash).
+- Pace: `tools/voice/tighten.py <slug> --max-gap 0.2 --tempo 1.08` → no pause > 0.2 s, ~2.4 words/s (L-017).
 
 ## 5. Narration timings
 - tts.py writes `public/episodes/<slug>/words.json` from ElevenLabs character timings.

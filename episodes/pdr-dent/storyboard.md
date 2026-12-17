@@ -20,6 +20,6 @@ Technique per shot: three.js (`src/components/three/*`) for the world; SVG overl
 | 9 | الحديد اللي انضغط ما انكسر… هو بس انثنى. | Cutaway of the panel: steel layer bends (no crack), paint layer intact on top, coloured strain arrows | Zoom-through into the cross-section | soft metal creak |
 | 10 | فنجيك لين عند باب بيتك، نلصق على الصدمة قطع شفط، ونسحب الحديد شوي شوي. ومن ورا نضغط بأدوات رفيعة، ونراقب انعكاس الضوء على اللوح لين يصير مستوي تماماً. | House door, service van pulls up. Glue tab + puller pops the dent in steps; rod pushes from behind (cutaway); LED board stripes reflected on the door go from bent to straight | Close-ups, each step a push-in | pop ×3, click |
 | 11 | لا معجون، ولا رش، والدهان الأصلي ما ينلمس… وترجع سيارتك وكالة. | ✗ filler, ✗ spray, ✓ original paint; car gleams, green chip «وكالة»; golden-hour wide | Pull-out to wide | chime |
-| 12 | تواصل معنا، ونجيك لين بيتك. | Client logo + colours end card (contact in the TikTok bio) | Hold 3 s | logo sting |
+| 12 | تواصل معنا، ونجيك لين بيتك. | PLAN-B end card: cream #F5F0E8, logo, orange accent (contact in the TikTok bio) | Hold 3 s | logo sting |
 
-Needs from the client: logo (SVG/PNG) + brand colours. Stills of shots 1, 5, 9, 10 go to the client before animation.
+Brand: see assets.md (PLAN-B). Stills of shots 1, 5, 9, 10 go to the client before animation.

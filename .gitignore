@@ -14,3 +14,5 @@ references/work/
 .claude/skills/cartoon-3d-short/references/sheets/
 # local backups
 *.bundle
+__pycache__/
+*.pyc

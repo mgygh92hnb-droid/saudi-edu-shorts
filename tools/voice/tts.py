@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--list-voices", action="store_true")
     ap.add_argument("--text", help="override narration text (auditions)")
     ap.add_argument("--out", help="override output dir (auditions)")
+    ap.add_argument("--stability", type=float, help="override voice_settings.stability (eleven_v3: 0.0 creative / 0.5 natural / 1.0 robust)")
+    ap.add_argument("--speed", type=float, help="override voice_settings.speed")
     ap.add_argument("--approved", action="store_true", help="the client approved this paid call (PRODUCTION_WORKFLOW step 4)")
     A = ap.parse_args()
     if A.list_voices:
@@ -69,7 +71,10 @@ def main():
     text = A.text or narration(A.slug)
     out = A.out or os.path.join(ROOT, "public", "episodes", A.slug)
     os.makedirs(out, exist_ok=True)
-    body = {"text": text, "model_id": A.model, "voice_settings": CFG["voice_settings"]}
+    vs = dict(CFG["voice_settings"])
+    if A.stability is not None: vs["stability"] = A.stability
+    if A.speed is not None: vs["speed"] = A.speed
+    body = {"text": text, "model_id": A.model, "voice_settings": vs}
     if CFG.get("language_code") and A.model != "eleven_multilingual_v2":
         body["language_code"] = CFG["language_code"]
     h = hashlib.sha1(json.dumps([body, A.voice], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]

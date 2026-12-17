@@ -1,0 +1,12 @@
+{
+ "lufs": -14.7,
+ "lra": 2.5,
+ "true_peak": 0.8,
+ "silences": [
+  "silence_end: 80.0387 | silence_duration: 1.27823"
+ ],
+ "words": 195,
+ "words_per_s": 2.4783934926283684,
+ "first_word_s": 0.04,
+ "pauses_over_0_3s": 0
+}

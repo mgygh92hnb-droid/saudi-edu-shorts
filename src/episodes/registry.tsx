@@ -4,10 +4,12 @@ import { VIDEO } from "../lib/theme";
 import { episodeMetadata, type EpisodeProps } from "../lib/episode";
 import { FoundationTest } from "./_foundation-test/Episode";
 
+import { DentRepair } from "./pdr-dent/Episode";
 // Register every episode here (tools/new_episode.py adds the lines automatically).
 type Entry = { id: string; slug: string; component: React.FC<EpisodeProps> };
 export const EPISODES: Entry[] = [
   { id: "FoundationTest", slug: "_foundation-test", component: FoundationTest },
+  { id: "DentRepair", slug: "pdr-dent", component: DentRepair },
   // @episodes-insert
 ];
 

@@ -6,6 +6,7 @@ Writes  public/episodes/<slug>/voice.mp3, voice.wav (48 kHz), alignment.json (ra
 
 The API key: env ELEVENLABS_API_KEY, or the session's network-secret proxy (injects the key for api.elevenlabs.io).
 Responses are cached by text+voice+model+settings hash, so re-running never pays twice for the same audio.
+PAID: without --approved the tool only prints the character count / credit estimate and exits.
 """
 import base64, hashlib, json, os, re, subprocess, sys, argparse
 import requests
@@ -51,6 +52,7 @@ def main():
     ap.add_argument("--list-voices", action="store_true")
     ap.add_argument("--text", help="override narration text (auditions)")
     ap.add_argument("--out", help="override output dir (auditions)")
+    ap.add_argument("--approved", action="store_true", help="the client approved this paid call (PRODUCTION_WORKFLOW step 4)")
     A = ap.parse_args()
     if A.list_voices:
         r = requests.get(f"{CFG['api_base']}/v2/voices", headers=H, params={"page_size": 100}, timeout=60); r.raise_for_status()
@@ -70,6 +72,11 @@ def main():
     cache = os.path.join(ROOT, ".cache", "tts", h + ".json"); os.makedirs(os.path.dirname(cache), exist_ok=True)
     if os.path.exists(cache):
         res = json.load(open(cache))
+        print("cache hit — no API call")
+    elif not A.approved:
+        n = len(text)
+        sys.exit(f"PAID CALL NOT MADE: {n} characters (~{n} credits on {A.model}; multilingual/v3 bill ≈1 credit/char).\n"
+                 f"Get the client's approval, then re-run with --approved.")
     else:
         r = requests.post(f"{CFG['api_base']}/v1/text-to-speech/{A.voice}/with-timestamps",
                           params={"output_format": CFG["output_format"]}, headers=H, json=body, timeout=300)

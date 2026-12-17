@@ -2,14 +2,17 @@
 
 Usage:  .venv/bin/python -I tools/analyze/analyze_refs.py [references/videos] [references/analysis]
 
-Passes (each pass is cached, so re-running only does what is missing):
+Passes (progressive: measure everything in code, show the model only the tiered sheets listed in INDEX.md;
+each pass is cached, so re-running only does what is missing):
   1. META      ffprobe specs, duration, fps, resolution, audio.
   2. SHOTS     PySceneDetect (content + adaptive) -> shot list, cut rate, shot-length stats.
   3. PERFRAME  every frame at 270x480: luma mean/std/p2/p98, saturation, edge density (line-art vs soft),
                frame difference, and global camera motion from optical flow (pan dx/dy, zoom, roll) ->
                per-frame motion class: hold / creep / pan / zoom / whip / cut.
   4. PALETTE   k-means palette per shot (6 colours, hex + share), plus first/mid/last keyframes of each shot.
-  5. SHEETS    1 fps overview sheet and 2 s / 60-frame sheets (frame numbers burned in) for the visual pass.
+  5. TIER 1    1 fps overview sheets (structure + style).
+  7. TIER 2/3  4 fps sheets around hook/cuts/moves/spikes/end; native-fps sheets where objects move under a still camera.
+  8. SYNC      visual events vs word starts, caption changes vs words, SFX onsets vs visual events (sync.json).
   6. AUDIO     EBU R128 loudness, LRA, true peak, silences; whisper.cpp word-level transcript if a model is
                installed -> words/second, pause stats, first-word time.
 Writes references/analysis/<video>/{meta.json, shots.json, perframe.npz, motion.json, palette.json,
@@ -21,6 +24,8 @@ Claude reading the sheets/keyframes + transcripts and is written into STYLE_BIBL
 import json, os, subprocess, sys, glob, statistics as st
 import numpy as np
 import cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import progressive as PG
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -31,6 +36,14 @@ MODELS = sorted(glob.glob(os.path.join(ROOT, "tools", "whisper", "models", "ggml
 VIDEO_EXT = (".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v")
 AW, AH = 270, 480  # analysis size (vertical); landscape videos are letterboxed by aspect below
 
+
+
+def _save(obj, path):
+    """Atomic JSON write (a crash never leaves a half-written cache file)."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    os.replace(tmp, path)
 
 def run(*a):
     return subprocess.run(a, capture_output=True, text=True)
@@ -48,7 +61,7 @@ def p1_meta(vid, out):
     m = {"file": os.path.basename(vid), "width": v["width"], "height": v["height"], "fps": num / den,
          "duration": float(pr["format"]["duration"]),
          "audio": [s for s in pr["streams"] if s["codec_type"] == "audio"]}
-    json.dump(m, open(f, "w"), indent=1)
+    _save(m, f)
     return m
 
 
@@ -68,7 +81,7 @@ def p2_shots(vid, out, meta):
     d = {"shots": shots, "alt_content_detector": res["content"], "count": len(shots),
          "cuts_per_min": (len(shots) - 1) / meta["duration"] * 60,
          "shot_len_s": {"median": st.median(lens), "min": min(lens), "max": max(lens), "mean": st.mean(lens)}}
-    json.dump(d, open(f, "w"), indent=1)
+    _save(d, f)
     return d
 
 
@@ -128,7 +141,6 @@ def p3_perframe(vid, out, meta, shots):
     stats = {"luma_mean": L.mean(1), "luma_std": L.std(1), "p2": np.percentile(L, 2, 1), "p98": np.percentile(L, 98, 1),
              "sat": sat.reshape(n, -1).mean(1), "edges": edges, "diff": diff, "pan_dx": mot[:, 0], "pan_dy": mot[:, 1],
              "zoom_pct": zoom, "roll_deg": mot[:, 3], "flow_resid": mot[:, 4], "speed720": speed}
-    np.savez_compressed(f, **stats)
     share = {c: cls.count(c) / n for c in ("hold", "creep", "pan", "zoom", "whip", "cut")}
     # moves = runs of pan/zoom/whip
     moves, s0 = [], None
@@ -142,7 +154,8 @@ def p3_perframe(vid, out, meta, shots):
             s0 = None
     m = {"share": share, "moves": moves, "classes": cls,
          "move_len_median_f": st.median([x["frames"] for x in moves]) if moves else 0}
-    json.dump(m, open(os.path.join(out, "motion.json"), "w"), indent=1)
+    _save(m, os.path.join(out, "motion.json"))
+    np.savez_compressed(f + ".tmp.npz", **stats); os.replace(f + ".tmp.npz", f)  # marker written last
     return stats, m
 
 
@@ -167,7 +180,7 @@ def p4_palette(vid, out, meta, shots):
         order = np.argsort(-cnt)
         pal.append({"shot": k, "frames": [a, b], "colors": [{"hex": "#%02x%02x%02x" % tuple(int(c) for c in cen[i]),
                                                             "share": round(float(cnt[i]), 3)} for i in order]})
-    json.dump(pal, open(f, "w"), indent=1)
+    _save(pal, f)
     return pal
 
 
@@ -192,10 +205,8 @@ def p5_sheets(vid, out, meta):
     idx = list(range(0, len(F), fps))
     for k in range(0, len(idx), 30):  # overview: 1 frame per second, 30 per sheet
         part = idx[k:k + 30]
-        sheet([F[i] for i in part], [f"{i / fps:.0f}s" for i in part], 10, 135, os.path.join(sd, f"overview_{k:03d}.jpg"))
-    for k in range(0, len(F), 2 * fps):  # fine: every frame, 2 s per sheet
-        part = list(range(k, min(k + 2 * fps, len(F))))
-        sheet([F[i] for i in part], [str(i) for i in part], 10, 108, os.path.join(sd, f"f{k:05d}.jpg"))
+        sheet([F[i] for i in part], [f"{i / fps:.0f}s" for i in part], 10, 135, os.path.join(sd, f"overview_{k:03d}.jpg"))  # Tier 1
+
 
 
 def p6_audio(vid, out, meta):
@@ -204,7 +215,7 @@ def p6_audio(vid, out, meta):
         return json.load(open(f))
     a = {}
     if not meta["audio"]:
-        json.dump(a, open(f, "w")); return a
+        _save(a, f); return a
     e = run("ffmpeg", "-i", vid, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-").stderr
     tail = e[e.rfind("Summary:"):]
     for key, tag in (("lufs", "I:"), ("lra", "LRA:"), ("true_peak", "Peak:")):
@@ -217,7 +228,7 @@ def p6_audio(vid, out, meta):
     run("ffmpeg", "-v", "error", "-y", "-i", vid, "-ar", "16000", "-ac", "1", wav)
     if os.path.exists(WHISPER) and MODELS:
         base = os.path.join(out, "transcript")
-        run(WHISPER, "-m", MODELS[0], "-l", "ar", "-ojf", "-ml", "1", "-of", base, "-f", wav)
+        run(WHISPER, "-m", MODELS[0], "-l", "ar", "-ojf", "-ml", "1", "-sow", "-of", base, "-f", wav)
         if os.path.exists(base + ".json"):
             words = []
             for seg in json.load(open(base + ".json", encoding="utf-8")).get("transcription", []):
@@ -228,11 +239,11 @@ def p6_audio(vid, out, meta):
                 gaps = [w2["a"] - w1["b"] for w1, w2 in zip(words, words[1:])]
                 a.update({"words": len(words), "words_per_s": len(words) / max(span, 0.1), "first_word_s": words[0]["a"],
                           "pauses_over_0_3s": sum(g > 0.3 for g in gaps), "text": " ".join(w["text"] for w in words)})
-                json.dump(words, open(base + "_words.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+                _save(words, base + "_words.json")
     else:
         a["transcript"] = "SKIPPED: no whisper model in tools/whisper/models (run tools/setup.sh --whisper-model)"
     os.remove(wav)
-    json.dump(a, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    _save(a, f)
     return a
 
 
@@ -255,7 +266,13 @@ def main():
         stats, mot = p3_perframe(v, out, meta, shots); print("  3 per-frame + motion", flush=True)
         pal = p4_palette(v, out, meta, shots); print("  4 palette + keyframes", flush=True)
         p5_sheets(v, out, meta); print("  5 sheets", flush=True)
-        au = p6_audio(v, out, meta); print("  6 audio", flush=True)
+        au = p6_audio(v, out, meta); print("  6 audio + transcript", flush=True)
+        need = not (os.path.exists(os.path.join(out, "tiers.json")) and os.path.exists(os.path.join(out, "sync.json")))
+        F = read_frames(v, meta) if need else None
+        tiers = PG.p7_tiers(F, out, meta, shots, stats, mot); print(f"  7 tiers: {len(tiers['tier2'])} x 4fps, {len(tiers['tier3'])} x native", flush=True)
+        sync = PG.p8_sync(F, v, out, meta, shots, mot); print("  8 sync", flush=True)
+        del F
+        PG.write_index(out, name, meta, shots, tiers, sync, au)
         r = {"video": name, "res": f"{meta['width']}x{meta['height']}", "fps": round(meta["fps"], 2), "dur": round(meta["duration"], 1),
              "shots": shots["count"], "cuts_min": round(shots["cuts_per_min"], 1), "shot_med_s": round(shots["shot_len_s"]["median"], 2),
              "luma": round(med(stats["luma_mean"]), 3), "contrast": round(med(stats["luma_std"]), 3), "p2": round(med(stats["p2"]), 3),
@@ -263,7 +280,9 @@ def main():
              "hold%": round(100 * mot["share"]["hold"]), "creep%": round(100 * mot["share"]["creep"]),
              "pan%": round(100 * mot["share"]["pan"]), "zoom%": round(100 * mot["share"]["zoom"]), "whips": sum(m["class"] == "whip" for m in mot["moves"]),
              "move_med_f": mot["move_len_median_f"], "lufs": au.get("lufs"), "lra": au.get("lra"), "wps": round(au["words_per_s"], 2) if "words_per_s" in au else None,
-             "first_word_s": au.get("first_word_s"), "top_colors": " ".join(c["hex"] for c in (pal[0]["colors"][:4] if pal else []))}
+             "first_word_s": au.get("first_word_s"),
+             "vis_lead_ms": round(sync["visual_lead_ms"]["median"]) if sync.get("visual_lead_ms") else None,
+             "cap_share": round(sync["captions_present_share"], 2), "sfx_10s": round(sync["sfx_per_10s"], 1), "top_colors": " ".join(c["hex"] for c in (pal[0]["colors"][:4] if pal else []))}
         rows.append(r)
         with open(os.path.join(out, "REPORT.md"), "w", encoding="utf-8") as fh:
             fh.write(f"# {name}\n\n```json\n{json.dumps(r, ensure_ascii=False, indent=1)}\n```\n\n## Shots\n")

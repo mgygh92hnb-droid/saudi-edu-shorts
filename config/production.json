@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of production settings. Voice IDs are filled after the voice audition (see SKILL.md step 2).",
+  "_comment": "Single source of production settings. Voice IDs are filled after the voice audition (see PRODUCTION_WORKFLOW step 4).",
   "video": { "width": 1080, "height": 1920, "fps": 30, "final_scale": 1, "crf": 16 },
   "elevenlabs": {
     "api_base": "https://api.elevenlabs.io",

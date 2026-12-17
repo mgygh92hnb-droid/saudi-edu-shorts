@@ -5,6 +5,7 @@
   .venv/bin/python tools/audio/sfx.py music "<prompt>" NAME SECONDS   # ElevenLabs music bed -> public/music/NAME.mp3 (cached)
   .venv/bin/python tools/audio/sfx.py list                        # show the library
 
+gen/music are PAID: they print the request and exit unless --approved is passed (client approval).
 Prompts for gen/music are in English (better results). Music: instrumental only, no vocals, no copyrighted references.
 """
 import hashlib, json, os, sys
@@ -82,6 +83,8 @@ def eleven(kind, prompt, name, seconds):
     h = hashlib.sha1(json.dumps([url, body], sort_keys=True).encode()).hexdigest()[:16]
     cache = os.path.join(ROOT, ".cache", kind, h + ".mp3"); os.makedirs(os.path.dirname(cache), exist_ok=True)
     if not os.path.exists(cache):
+        if "--approved" not in sys.argv:
+            sys.exit(f"PAID CALL NOT MADE ({kind}: {body}). Get the client's approval, then re-run with --approved.")
         r = requests.post(url, headers=H, json=body, timeout=600)
         if not r.ok: sys.exit(f"ElevenLabs {r.status_code}: {r.text[:400]}")
         open(cache, "wb").write(r.content)
@@ -92,9 +95,10 @@ def eleven(kind, prompt, name, seconds):
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
+    argv = [a for a in sys.argv if a != "--approved"]
+    cmd = argv[1] if len(argv) > 1 else "list"
     if cmd == "synth": synth()
-    elif cmd in ("gen", "music"): eleven(cmd, sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    elif cmd in ("gen", "music"): eleven(cmd, argv[2], argv[3], argv[4] if len(argv) > 4 else None)
     else:
         for r, _, fs in os.walk(OUT):
             for f in sorted(fs): print(os.path.relpath(os.path.join(r, f), ROOT))

@@ -4,7 +4,7 @@ Usage: .venv/bin/python tools/voice/tts.py <slug> [--voice VOICE_ID] [--model MO
 Reads   episodes/<slug>/script.md  (narration = the text inside the ```narration fenced block)
 Writes  public/episodes/<slug>/voice.mp3, voice.wav (48 kHz), alignment.json (raw chars), words.json (Remotion Caption[])
 
-The API key: env ELEVENLABS_API_KEY, or the session's network-secret proxy (injects the key for api.elevenlabs.io).
+The API key: env ELEVENLABS_API_KEY (also read from the git-ignored .env), or the session's network-secret proxy (injects the key for api.elevenlabs.io).
 Responses are cached by text+voice+model+settings hash, so re-running never pays twice for the same audio.
 PAID: without --approved the tool only prints the character count / credit estimate and exits.
 """
@@ -13,6 +13,10 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = json.load(open(os.path.join(ROOT, "config", "production.json")))["elevenlabs"]
+try:  # the key may live in the git-ignored .env at the project root
+    from dotenv import load_dotenv; load_dotenv(os.path.join(ROOT, ".env"))
+except ImportError:
+    pass
 KEY = os.environ.get("ELEVENLABS_API_KEY", "injected-by-proxy")
 H = {"xi-api-key": KEY, "Content-Type": "application/json"}
 

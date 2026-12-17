@@ -33,3 +33,9 @@ Format: **L-NNN — problem** · cause · fix · where the fix lives now. Read b
 - **L-014 — Analyzer was OOM-killed on 110 s+ references** · float32 copies of every frame (~5 GB) · fix: chunked
   statistics and frame-pair diffs (peak ~2.4 GB) · `analyze_refs.py` p3, `progressive.py` p8. Long batches run
   detached (`tools/analyze/run_all_detached.sh`, log `references/analysis/_batch.log`), never under a tool timeout.
+
+## L-015 · ElevenLabs key lives in the git-ignored `.env`
+The MCP OAuth sign-in cannot finish from a cloud session (the browser can't reach the container). The key was put in
+`.env` (`ELEVENLABS_API_KEY=`, mode 600, git-ignored); `tts.py` and `sfx.py` load it with python-dotenv. Verify with
+`npx -y @elevenlabs/cli@latest onboard check --env-path .env` — never cat the file. `.env` is per-container: a fresh
+session needs it again (or a network secret for api.elevenlabs.io on the environment).

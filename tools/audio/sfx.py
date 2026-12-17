@@ -10,6 +10,10 @@ Prompts for gen/music are in English (better results). Music: instrumental only,
 """
 import hashlib, json, os, sys
 import numpy as np, soundfile as sf
+try:  # the ElevenLabs key may live in the git-ignored .env at the project root
+    from dotenv import load_dotenv; load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+except ImportError:
+    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SR = 48000

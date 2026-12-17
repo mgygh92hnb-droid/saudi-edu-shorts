@@ -1,0 +1,17 @@
+{
+ "file": "7718126274572455189.mp4",
+ "width": 720,
+ "height": 1280,
+ "fps": 30.0,
+ "duration": 109.673991,
+ "audio": [
+  {
+   "codec_name": "aac",
+   "codec_type": "audio",
+   "sample_rate": "44100",
+   "channels": 2,
+   "r_frame_rate": "0/0",
+   "nb_frames": "2366"
+  }
+ ]
+}

@@ -39,3 +39,11 @@ The MCP OAuth sign-in cannot finish from a cloud session (the browser can't reac
 `.env` (`ELEVENLABS_API_KEY=`, mode 600, git-ignored); `tts.py` and `sfx.py` load it with python-dotenv. Verify with
 `npx -y @elevenlabs/cli@latest onboard check --env-path .env` — never cat the file. `.env` is per-container: a fresh
 session needs it again (or a network secret for api.elevenlabs.io on the environment).
+
+## L-016 · Narrator voice chosen by measured tone match
+The client asked for the reference channel's tone. We never clone a real person's voice; we ranked 875 public
+Arabic library voices by speaker-embedding cosine (WeSpeaker ResNet34 ONNX, 10 × 10 s windows of the newest
+reference) against their previews. «Jeddawi – Calm, Confident, and Deep» (`yXEnnEln9armDCyhkXcA`, public
+professional voice) scored 0.76; the next best 0.52. Our audition on `eleven_multilingual_v2` at speed 1.15
+scored 0.72, on `eleven_v3` only 0.55 → multilingual_v2 is now the default model, v3 the fallback.
+Reference pace is 2.3–2.7 words/s; tune `voice_settings.speed` (max 1.2) before atempo.

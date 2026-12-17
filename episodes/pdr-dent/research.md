@@ -17,3 +17,8 @@ storytelling chain (structure only; our own words and visuals).
 
 Open items from the client: business name, city / service area, how to contact (number / handle), whether they
 use both glue-pull and rods, any price or warranty line.
+
+## Client decisions (draft 2, 2026-12-17)
+- The client chose «بس المشكلة؟ نجم حط الغلط عليك» on purpose, for debate. The script gives no reason, so it reads as
+  a dramatized story, not a claim about Najm's rules. Advised once of the risk of naming a real company; client's call.
+- The client removed the "paint not cracked" condition and the closing joke line.

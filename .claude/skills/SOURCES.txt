@@ -1,0 +1,2 @@
+remotion-dev/skills @ 5aa7ec5
+mromidev/claude-animated-shorts @ e3b817b -> cartoon-3d-short

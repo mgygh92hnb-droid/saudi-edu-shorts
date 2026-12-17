@@ -1,0 +1,48 @@
+{
+  "name": "saudi-edu-shorts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automated production of Saudi-Arabic engineering & educational animated shorts (Remotion).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/index.ts",
+    "still": "remotion still src/index.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/captions": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/install-whisper-cpp": "^4.0.550",
+    "@remotion/layout-utils": "^4.0.550",
+    "@remotion/lottie": "^4.0.550",
+    "@remotion/media": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/motion-blur": "^4.0.550",
+    "@remotion/noise": "^4.0.550",
+    "@remotion/paths": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "@remotion/shapes": "^4.0.550",
+    "@remotion/three": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "@remotion/zod-types": "^4.0.550",
+    "lottie-web": "^5.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "three": "^0.187.0",
+    "zod": "^3.22.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}

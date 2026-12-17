@@ -1,0 +1,107 @@
+[
+ {
+  "text": "هل",
+  "startMs": 300,
+  "endMs": 760,
+  "timestampMs": 530,
+  "confidence": 1
+ },
+ {
+  "text": " تساءلت",
+  "startMs": 800,
+  "endMs": 1420,
+  "timestampMs": 1110,
+  "confidence": 1
+ },
+ {
+  "text": " يومًا",
+  "startMs": 1460,
+  "endMs": 2040,
+  "timestampMs": 1750,
+  "confidence": 1
+ },
+ {
+  "text": " كيف",
+  "startMs": 2080,
+  "endMs": 2580,
+  "timestampMs": 2330,
+  "confidence": 1
+ },
+ {
+  "text": " تتحرك",
+  "startMs": 2620,
+  "endMs": 3200,
+  "timestampMs": 2910,
+  "confidence": 1
+ },
+ {
+  "text": " التروس؟",
+  "startMs": 3240,
+  "endMs": 3900,
+  "timestampMs": 3570,
+  "confidence": 1
+ },
+ {
+  "text": " القوة",
+  "startMs": 4150,
+  "endMs": 4730,
+  "timestampMs": 4440,
+  "confidence": 1
+ },
+ {
+  "text": " تنتقل",
+  "startMs": 4770,
+  "endMs": 5350,
+  "timestampMs": 5060,
+  "confidence": 1
+ },
+ {
+  "text": " عبر",
+  "startMs": 5390,
+  "endMs": 5890,
+  "timestampMs": 5640,
+  "confidence": 1
+ },
+ {
+  "text": " الأسنان،",
+  "startMs": 5930,
+  "endMs": 6630,
+  "timestampMs": 6280,
+  "confidence": 1
+ },
+ {
+  "text": " وتحت",
+  "startMs": 6880,
+  "endMs": 7420,
+  "timestampMs": 7150,
+  "confidence": 1
+ },
+ {
+  "text": " الحمل",
+  "startMs": 7460,
+  "endMs": 8040,
+  "timestampMs": 7750,
+  "confidence": 1
+ },
+ {
+  "text": " ينحني",
+  "startMs": 8080,
+  "endMs": 8660,
+  "timestampMs": 8370,
+  "confidence": 1
+ },
+ {
+  "text": " العمود",
+  "startMs": 8700,
+  "endMs": 9320,
+  "timestampMs": 9010,
+  "confidence": 1
+ },
+ {
+  "text": " الفولاذي.",
+  "startMs": 9360,
+  "endMs": 10100,
+  "timestampMs": 9730,
+  "confidence": 1
+ }
+]

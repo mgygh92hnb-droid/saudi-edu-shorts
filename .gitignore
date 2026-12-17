@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+out/
+**/renders/
+tools/whisper/src/
+tools/whisper/models/
+references/videos/
+references/work/
+.env
+*.log
+.cache/
+# third-party reference frames (fetched by tools/setup.sh, never published)
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/
+# local backups
+*.bundle

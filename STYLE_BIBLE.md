@@ -76,5 +76,6 @@ Default is SVG. Go 3D only when depth carries meaning. Never mix 2D and 3D style
 - Units in Latin (V, A, N, kg, m/s, °C); numbers per episode consistently Latin or Arabic-Indic.
 
 ## 10. Sound picture ✅ (levels ⏳)
+✅ Narrator: «Jeddawi» (deep, calm, confident Saudi male; public ElevenLabs voice, approved). Pace 2.3–2.7 words/s.
 Voice loudest; music bed ~18 dB under speech; an SFX on every physical event (gear engage = tick/clank, flow = hiss,
 cut = swipe, appear = pop). Master −14 LUFS / −1 dBTP.

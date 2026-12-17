@@ -20,7 +20,8 @@ Every video follows these 11 steps in order. Commands run from the project root.
 Send research summary + script. Nothing paid happens before this approval.
 
 ## 4. 💰 Narration (ElevenLabs)
-- First episode only: voice audition (3–4 Saudi/Gulf voices, same 2 sentences) → 🔒 client picks → id into config.
+- ✅ Narrator approved by the client (2026-12-17): «Jeddawi – Calm, Confident, and Deep» `yXEnnEln9armDCyhkXcA`,
+  `eleven_multilingual_v2`, speed 1.15 (config/production.json; see LESSONS L-016). Re-audition only if the client asks.
 - Cost check: `tools/voice/tts.py <slug>` prints characters + estimated credits and stops.
 - Run: `tools/voice/tts.py <slug> --approved` → voice.mp3/.wav + alignment.json (cached by content hash).
 

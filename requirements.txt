@@ -1,3 +1,4 @@
+curl_cffi==0.17.1
 numpy==2.5.5
 opencv-python-headless==5.1.0.95
 pillow==13.0.0
@@ -8,3 +9,4 @@ scenedetect==0.7.4
 scikit-image==0.26.0
 scipy==1.18.1
 soundfile==0.14.0
+yt-dlp==2026.12.12

@@ -152,17 +152,37 @@ def p8_sync(F, vid, out, meta, shots, mot):
             if abs(starts[j] - t) <= window:
                 r.append((starts[j] - t) * 1000)
         return r
-    # caption band (55-85 % height): bright, low-saturation pixels = burned-in caption text
-    band = F[:, int(H * 0.55):int(H * 0.85)].astype(np.int16)
-    rest = np.concatenate([F[:, :int(H * 0.5)], F[:, int(H * 0.9):]], axis=1).astype(np.int16)
-    bright = (band.min(-1) > 225).mean(axis=(1, 2))
-    cap_present = float((bright > 0.004).mean())
-    # share of pixels that changed strongly (text swaps flip many small high-contrast pixels at once)
-    bdiff = np.r_[0, (np.abs(np.diff(band, axis=0)).max(-1) > 60).mean(axis=(1, 2))]
-    rdiff = np.r_[0, (np.abs(np.diff(rest, axis=0)).max(-1) > 60).mean(axis=(1, 2))]
-    raw_ev = [i for i in range(1, n) if bdiff[i] > 0.006 and bdiff[i] > 3 * rdiff[i] + 0.002 and max(bright[i], bright[i - 1]) > 0.004]
-    cap_ev = [i for k, i in enumerate(raw_ev) if k == 0 or i - raw_ev[k - 1] > 2]   # one event per swap
+    # Caption band is found, not assumed: scan horizontal strips (12.5 % of height, 50 % overlap); in each, a
+    # caption swap = many strongly changed pixels in the strip while the rest of the frame is calmer. Pick the strip
+    # whose swaps line up best with Whisper word starts (captions are word-timed; mechanisms are not).
+    G = F.astype(np.int16)
+    chg = np.abs(np.diff(G, axis=0)).max(-1) > 60                    # (n-1, h, w) strongly changed pixels
+    row_frac = chg.mean(axis=2)                                        # (n-1, h)
+    sh, best = max(4, H // 8), None
+    for y0 in range(0, H - sh + 1, sh // 2):
+        bd = np.r_[0, row_frac[:, y0:y0 + sh].mean(1)]
+        rd = np.r_[0, np.concatenate([row_frac[:, :y0], row_frac[:, y0 + sh:]], axis=1).mean(1)]
+        raw = [i for i in range(1, n) if bd[i] > 0.006 and bd[i] > 3 * rd[i] + 0.002]
+        ev = [i for k, i in enumerate(raw) if k == 0 or i - raw[k - 1] > 2]
+        if len(ev) < 5:
+            continue
+        hits = sum(1 for i in ev if len(starts) and np.min(np.abs(starts - i / fps)) <= 0.12) if len(starts) else 0
+        score = hits / len(ev) * min(1, len(ev) / max(1, len(words) * 0.3)) if len(starts) else len(ev)
+        if best is None or score > best[0]:
+            best = (score, y0, ev)
+    if best:
+        _, cy0, cap_ev = best
+        band = G[:, cy0:cy0 + sh]
+        bright = (band.min(-1) > 225).mean(axis=(1, 2))
+        cap_present = float((bright > 0.004).mean())
+        cap_band = [round(cy0 / H, 3), round((cy0 + sh) / H, 3)]
+    else:
+        cap_ev, cap_present, cap_band = [], 0.0, None
+    del G, chg
     onsets, strength = _audio_onsets(vid) if meta["audio"] else ([], [])
+    # >2.5 kHz transients also fire on sibilants (س ش ص): keep only onsets outside word spans as SFX
+    spans = [(w["a"] - 0.03, w["b"] + 0.03) for w in words]
+    clean = [t for t in onsets if not any(a <= t <= b for a, b in spans)] if words else onsets
 
     def nearest_offsets(a, b, window=0.25):
         b = np.array(b)
@@ -176,12 +196,14 @@ def p8_sync(F, vid, out, meta, shots, mot):
         "captions_present_share": cap_present,
         "caption_changes": len(cap_ev),
         "caption_lead_ms": _dist(lead_to_words([i / fps for i in cap_ev], 0.4)),
-        "sfx_onsets": len(onsets),
-        "sfx_per_10s": len(onsets) / meta["duration"] * 10,
-        "sfx_vs_visual_ms": _dist(nearest_offsets(vis, onsets)),
-        "sfx_onsets_s": [round(t, 3) for t in onsets][:300],
+        "caption_band_y": cap_band,
+        "hf_onsets_all": len(onsets),
+        "sfx_onsets_outside_speech": len(clean),
+        "sfx_per_10s": len(clean) / meta["duration"] * 10,
+        "sfx_vs_visual_ms": _dist(nearest_offsets(vis, clean)),
+        "sfx_onsets_s": [round(t, 3) for t in clean][:300],
         "caption_change_frames": cap_ev[:300],
-        "note": "lead_ms > 0: the visual/caption appears before the word starts. sfx_vs_visual_ms > 0: sound after picture.",
+        "note": "lead_ms > 0: visual/caption appears before the word. sfx_vs_visual_ms > 0: sound after picture. SFX = HF transients outside speech (SFX under speech are not counted).",
     }
     _save(res, f)
     return res

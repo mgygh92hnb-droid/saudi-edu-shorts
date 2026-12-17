@@ -16,3 +16,11 @@ references/work/
 *.bundle
 __pycache__/
 *.pyc
+# reference-derived media/text stays local (public repo: never republish another creator's frames or script)
+references/analysis/*/keyframes/
+references/analysis/*/sheets/
+references/analysis/*/tier2/
+references/analysis/*/tier3/
+references/analysis/*/transcript*.json
+references/analysis/*/perframe.npz
+references/analysis/*/transcript.txt

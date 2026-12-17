@@ -1,0 +1,18 @@
+{
+ "lufs": -20.0,
+ "lra": 2.5,
+ "true_peak": -4.5,
+ "silences": [
+  "silence_end: 2.48054 | silence_duration: 0.333265",
+  "silence_end: 5.81179 | silence_duration: 0.283991",
+  "silence_end: 12.7856 | silence_duration: 0.259864",
+  "silence_end: 17.3542 | silence_duration: 0.310476",
+  "silence_end: 31.1052 | silence_duration: 0.264762",
+  "silence_end: 36.4981 | silence_duration: 0.254331",
+  "silence_end: 38.6567 | silence_duration: 0.278118"
+ ],
+ "words": 178,
+ "words_per_s": 2.4370208105147864,
+ "first_word_s": 0.02,
+ "pauses_over_0_3s": 0
+}

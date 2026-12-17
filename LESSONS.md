@@ -20,3 +20,13 @@ Format: **L-NNN — problem** · cause · fix · where the fix lives now. Read b
   `tools/analyze/*.py`.
 - **L-009 — Hugging Face model downloads redirect to CDN hosts** (us.aws.cdn.hf.co, cas-bridge.xethub.hf.co) · they
   must be in the environment's allowed hosts along with huggingface.co.
+- **L-010 — Caption band was assumed (55–85 % height) but the references put one-word captions at ~25–37 %** · fix:
+  scan horizontal strips and keep the one whose swaps align with Whisper word starts · `progressive.py` `p8_sync`.
+- **L-011 — ">2.5 kHz transient" SFX counter fired on sibilants (س ش ص) — 15/10 s** · fix: count only transients
+  outside word spans as SFX (0.4/10 s on the same video); SFX under speech are not measured · `progressive.py`.
+- **L-012 — TikTok reference downloads** · yt-dlp (+curl_cffi) works for the profile list via www.tiktok.com; files
+  come from v19-/v16-webapp-prime.us.tiktok.com, all allowed in the project environment "saudi-edu-shorts". Exclude
+  the channel's promo videos (`references/selection/excluded_promos.txt`).
+- **L-013 — Public repo: reference-derived frames, sheets and transcripts must stay local** · they republish another
+  creator's pictures and script · fix: commit only numbers (meta/shots/motion/palette/sync/audio JSON, REPORT/INDEX);
+  `.gitignore` covers keyframes/, sheets/, tier2/, tier3/, transcript* · quotes in ANALYSIS_REPORT ≤ 1 line.

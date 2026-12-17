@@ -238,7 +238,9 @@ def p6_audio(vid, out, meta):
                 span = words[-1]["b"] - words[0]["a"]
                 gaps = [w2["a"] - w1["b"] for w1, w2 in zip(words, words[1:])]
                 a.update({"words": len(words), "words_per_s": len(words) / max(span, 0.1), "first_word_s": words[0]["a"],
-                          "pauses_over_0_3s": sum(g > 0.3 for g in gaps), "text": " ".join(w["text"] for w in words)})
+                          "pauses_over_0_3s": sum(g > 0.3 for g in gaps)})
+                # full text stays local (git-ignored): never publish another creator's script
+                open(base + ".txt", "w", encoding="utf-8").write(" ".join(w["text"] for w in words) + "\n")
                 _save(words, base + "_words.json")
     else:
         a["transcript"] = "SKIPPED: no whisper model in tools/whisper/models (run tools/setup.sh --whisper-model)"
@@ -292,8 +294,7 @@ def main():
             fh.write("\n## Camera moves (pan/zoom/whip runs)\n")
             for m in mot["moves"][:80]:
                 fh.write(f"- f{m['a']}-{m['b']} {m['class']} {m['frames']}f peak {m['peak_px_f']:.1f}px/f @+{m['peak_at']} zoom {m['zoom_total_pct']:+.1f}%\n")
-            if au.get("text"):
-                fh.write(f"\n## Transcript\n\n{au['text']}\n")
+            fh.write("\n## Transcript\n\nLocal only: transcript.txt / transcript_words.json (git-ignored).\n")
     keys = list(rows[0].keys())
     with open(os.path.join(DST, "SUMMARY.md"), "w", encoding="utf-8") as fh:
         fh.write(f"# Reference measurements ({len(rows)} videos)\n\n| " + " | ".join(keys) + " |\n|" + "---|" * len(keys) + "\n")

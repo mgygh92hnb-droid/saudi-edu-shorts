@@ -30,3 +30,6 @@ Format: **L-NNN — problem** · cause · fix · where the fix lives now. Read b
 - **L-013 — Public repo: reference-derived frames, sheets and transcripts must stay local** · they republish another
   creator's pictures and script · fix: commit only numbers (meta/shots/motion/palette/sync/audio JSON, REPORT/INDEX);
   `.gitignore` covers keyframes/, sheets/, tier2/, tier3/, transcript* · quotes in ANALYSIS_REPORT ≤ 1 line.
+- **L-014 — Analyzer was OOM-killed on 110 s+ references** · float32 copies of every frame (~5 GB) · fix: chunked
+  statistics and frame-pair diffs (peak ~2.4 GB) · `analyze_refs.py` p3, `progressive.py` p8. Long batches run
+  detached (`tools/analyze/run_all_detached.sh`, log `references/analysis/_batch.log`), never under a tool timeout.

@@ -155,9 +155,8 @@ def p8_sync(F, vid, out, meta, shots, mot):
     # Caption band is found, not assumed: scan horizontal strips (12.5 % of height, 50 % overlap); in each, a
     # caption swap = many strongly changed pixels in the strip while the rest of the frame is calmer. Pick the strip
     # whose swaps line up best with Whisper word starts (captions are word-timed; mechanisms are not).
-    G = F.astype(np.int16)
-    chg = np.abs(np.diff(G, axis=0)).max(-1) > 60                    # (n-1, h, w) strongly changed pixels
-    row_frac = chg.mean(axis=2)                                        # (n-1, h)
+    # per-row share of strongly changed pixels, frame by frame (no whole-video int16 copies: OOM, LESSONS L-014)
+    row_frac = np.stack([(np.abs(F[i].astype(np.int16) - F[i - 1]).max(-1) > 60).mean(axis=1) for i in range(1, n)])  # (n-1, h)
     sh, best = max(4, H // 8), None
     for y0 in range(0, H - sh + 1, sh // 2):
         bd = np.r_[0, row_frac[:, y0:y0 + sh].mean(1)]
@@ -172,13 +171,11 @@ def p8_sync(F, vid, out, meta, shots, mot):
             best = (score, y0, ev)
     if best:
         _, cy0, cap_ev = best
-        band = G[:, cy0:cy0 + sh]
-        bright = (band.min(-1) > 225).mean(axis=(1, 2))
+        bright = np.array([(F[i, cy0:cy0 + sh].min(-1) > 225).mean() for i in range(n)])
         cap_present = float((bright > 0.004).mean())
         cap_band = [round(cy0 / H, 3), round((cy0 + sh) / H, 3)]
     else:
         cap_ev, cap_present, cap_band = [], 0.0, None
-    del G, chg
     onsets, strength = _audio_onsets(vid) if meta["audio"] else ([], [])
     # >2.5 kHz transients also fire on sibilants (س ش ص): keep only onsets outside word spans as SFX
     spans = [(w["a"] - 0.03, w["b"] + 0.03) for w in words]

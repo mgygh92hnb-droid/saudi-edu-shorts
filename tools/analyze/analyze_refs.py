@@ -114,14 +114,22 @@ def p3_perframe(vid, out, meta, shots):
         return dict(np.load(f)), json.load(open(os.path.join(out, "motion.json")))
     F = read_frames(vid, meta)
     n = len(F)
-    f32 = F.astype(np.float32) / 255
-    luma = f32 @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    mx, mn = f32.max(-1), f32.min(-1)
-    sat = np.where(mx > 0.06, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    L = luma.reshape(n, -1)
+    # chunked statistics: never hold float copies of the whole video (OOM on 110 s+ videos, LESSONS L-014)
+    W3 = np.array([0.2126, 0.7152, 0.0722], np.float32)
+    keys = ("luma_mean", "luma_std", "p2", "p98", "sat")
+    acc = {k: [] for k in keys}
+    for c in range(0, n, 200):
+        f32 = F[c:c + 200].astype(np.float32) / 255
+        L = (f32 @ W3).reshape(len(f32), -1)
+        mx, mn = f32.max(-1), f32.min(-1)
+        sat = np.where(mx > 0.06, (mx - mn) / np.maximum(mx, 1e-6), 0).reshape(len(f32), -1)
+        acc["luma_mean"].append(L.mean(1)); acc["luma_std"].append(L.std(1))
+        acc["p2"].append(np.percentile(L, 2, 1)); acc["p98"].append(np.percentile(L, 98, 1)); acc["sat"].append(sat.mean(1))
+        del f32, L, mx, mn, sat
+    acc = {k: np.concatenate(v) for k, v in acc.items()}
     gray = [cv2.cvtColor(fr, cv2.COLOR_RGB2GRAY) for fr in F]
     edges = np.array([(cv2.Canny(g, 80, 160) > 0).mean() for g in gray])
-    diff = np.r_[0, np.abs(np.diff(F.astype(np.int16), axis=0)).mean(axis=(1, 2, 3))]
+    diff = np.r_[0, [np.abs(F[i].astype(np.int16) - F[i - 1]).mean() for i in range(1, n)]]
     cut_frames = {a for a, _ in shots["shots"][1:]}
     mot = np.zeros((n, 5))
     for i in range(1, n):
@@ -138,8 +146,7 @@ def p3_perframe(vid, out, meta, shots):
         elif abs(zoom[i]) > 0.3: cls.append("zoom")
         elif speed[i] > 0.5 or abs(zoom[i]) > 0.08: cls.append("creep")
         else: cls.append("hold")
-    stats = {"luma_mean": L.mean(1), "luma_std": L.std(1), "p2": np.percentile(L, 2, 1), "p98": np.percentile(L, 98, 1),
-             "sat": sat.reshape(n, -1).mean(1), "edges": edges, "diff": diff, "pan_dx": mot[:, 0], "pan_dy": mot[:, 1],
+    stats = {**acc, "edges": edges, "diff": diff, "pan_dx": mot[:, 0], "pan_dy": mot[:, 1],
              "zoom_pct": zoom, "roll_deg": mot[:, 3], "flow_resid": mot[:, 4], "speed720": speed}
     share = {c: cls.count(c) / n for c in ("hold", "creep", "pan", "zoom", "whip", "cut")}
     # moves = runs of pan/zoom/whip

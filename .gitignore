@@ -24,3 +24,4 @@ references/analysis/*/tier3/
 references/analysis/*/transcript*.json
 references/analysis/*/perframe.npz
 references/analysis/*/transcript.txt
+references/analysis/_batch.log

@@ -1,0 +1,365 @@
+[
+ {
+  "shot": 0,
+  "frames": [
+   0,
+   278
+  ],
+  "colors": [
+   {
+    "hex": "#eee2b7",
+    "share": 0.453
+   },
+   {
+    "hex": "#e1dfd9",
+    "share": 0.147
+   },
+   {
+    "hex": "#6bdc33",
+    "share": 0.117
+   },
+   {
+    "hex": "#496f56",
+    "share": 0.111
+   },
+   {
+    "hex": "#a7abae",
+    "share": 0.102
+   },
+   {
+    "hex": "#67a4db",
+    "share": 0.07
+   }
+  ]
+ },
+ {
+  "shot": 1,
+  "frames": [
+   278,
+   1022
+  ],
+  "colors": [
+   {
+    "hex": "#ece5cf",
+    "share": 0.518
+   },
+   {
+    "hex": "#cec29e",
+    "share": 0.145
+   },
+   {
+    "hex": "#b0c7da",
+    "share": 0.121
+   },
+   {
+    "hex": "#aa7a42",
+    "share": 0.088
+   },
+   {
+    "hex": "#67a3d7",
+    "share": 0.066
+   },
+   {
+    "hex": "#473736",
+    "share": 0.062
+   }
+  ]
+ },
+ {
+  "shot": 2,
+  "frames": [
+   1022,
+   1107
+  ],
+  "colors": [
+   {
+    "hex": "#eae3d0",
+    "share": 0.362
+   },
+   {
+    "hex": "#c6b28a",
+    "share": 0.183
+   },
+   {
+    "hex": "#a1bfda",
+    "share": 0.131
+   },
+   {
+    "hex": "#c48d34",
+    "share": 0.122
+   },
+   {
+    "hex": "#6c574f",
+    "share": 0.119
+   },
+   {
+    "hex": "#62a2d9",
+    "share": 0.082
+   }
+  ]
+ },
+ {
+  "shot": 3,
+  "frames": [
+   1107,
+   1291
+  ],
+  "colors": [
+   {
+    "hex": "#eae2cd",
+    "share": 0.384
+   },
+   {
+    "hex": "#c4c1b0",
+    "share": 0.2
+   },
+   {
+    "hex": "#3d3d48",
+    "share": 0.156
+   },
+   {
+    "hex": "#71a8d7",
+    "share": 0.13
+   },
+   {
+    "hex": "#c08632",
+    "share": 0.066
+   },
+   {
+    "hex": "#7b7473",
+    "share": 0.064
+   }
+  ]
+ },
+ {
+  "shot": 4,
+  "frames": [
+   1291,
+   1320
+  ],
+  "colors": [
+   {
+    "hex": "#f1ebcf",
+    "share": 0.426
+   },
+   {
+    "hex": "#d1c8b3",
+    "share": 0.221
+   },
+   {
+    "hex": "#8b8989",
+    "share": 0.143
+   },
+   {
+    "hex": "#161525",
+    "share": 0.118
+   },
+   {
+    "hex": "#89b5da",
+    "share": 0.058
+   },
+   {
+    "hex": "#be2630",
+    "share": 0.034
+   }
+  ]
+ },
+ {
+  "shot": 5,
+  "frames": [
+   1320,
+   1686
+  ],
+  "colors": [
+   {
+    "hex": "#ece9df",
+    "share": 0.306
+   },
+   {
+    "hex": "#6eaae1",
+    "share": 0.198
+   },
+   {
+    "hex": "#bbb0a1",
+    "share": 0.168
+   },
+   {
+    "hex": "#becddc",
+    "share": 0.155
+   },
+   {
+    "hex": "#4495d4",
+    "share": 0.134
+   },
+   {
+    "hex": "#5a6575",
+    "share": 0.039
+   }
+  ]
+ },
+ {
+  "shot": 6,
+  "frames": [
+   1686,
+   1878
+  ],
+  "colors": [
+   {
+    "hex": "#e6dbbf",
+    "share": 0.316
+   },
+   {
+    "hex": "#eaebe9",
+    "share": 0.197
+   },
+   {
+    "hex": "#b1ceea",
+    "share": 0.165
+   },
+   {
+    "hex": "#aba699",
+    "share": 0.149
+   },
+   {
+    "hex": "#61655f",
+    "share": 0.087
+   },
+   {
+    "hex": "#66a5dc",
+    "share": 0.086
+   }
+  ]
+ },
+ {
+  "shot": 7,
+  "frames": [
+   1878,
+   2168
+  ],
+  "colors": [
+   {
+    "hex": "#f2ede3",
+    "share": 0.279
+   },
+   {
+    "hex": "#e9ddbc",
+    "share": 0.227
+   },
+   {
+    "hex": "#68a7df",
+    "share": 0.147
+   },
+   {
+    "hex": "#bcd2e7",
+    "share": 0.144
+   },
+   {
+    "hex": "#ada49b",
+    "share": 0.109
+   },
+   {
+    "hex": "#5c504a",
+    "share": 0.095
+   }
+  ]
+ },
+ {
+  "shot": 8,
+  "frames": [
+   2168,
+   2391
+  ],
+  "colors": [
+   {
+    "hex": "#e5e3dc",
+    "share": 0.289
+   },
+   {
+    "hex": "#93bde4",
+    "share": 0.175
+   },
+   {
+    "hex": "#c3bba6",
+    "share": 0.171
+   },
+   {
+    "hex": "#82858f",
+    "share": 0.147
+   },
+   {
+    "hex": "#5aa2da",
+    "share": 0.115
+   },
+   {
+    "hex": "#5b4f49",
+    "share": 0.104
+   }
+  ]
+ },
+ {
+  "shot": 9,
+  "frames": [
+   2391,
+   2761
+  ],
+  "colors": [
+   {
+    "hex": "#f1ede3",
+    "share": 0.302
+   },
+   {
+    "hex": "#d0cfc8",
+    "share": 0.238
+   },
+   {
+    "hex": "#a4a1a0",
+    "share": 0.155
+   },
+   {
+    "hex": "#504d44",
+    "share": 0.106
+   },
+   {
+    "hex": "#76787f",
+    "share": 0.104
+   },
+   {
+    "hex": "#69a7de",
+    "share": 0.096
+   }
+  ]
+ },
+ {
+  "shot": 10,
+  "frames": [
+   2761,
+   2996
+  ],
+  "colors": [
+   {
+    "hex": "#a26249",
+    "share": 0.307
+   },
+   {
+    "hex": "#704161",
+    "share": 0.18
+   },
+   {
+    "hex": "#673b32",
+    "share": 0.179
+   },
+   {
+    "hex": "#da9d8b",
+    "share": 0.123
+   },
+   {
+    "hex": "#2b2641",
+    "share": 0.106
+   },
+   {
+    "hex": "#dc9746",
+    "share": 0.106
+   }
+  ]
+ }
+]

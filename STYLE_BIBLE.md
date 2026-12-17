@@ -1,5 +1,11 @@
 # STYLE BIBLE — visual identity, animation and camera
 
+
+> **Client decision (2026-12-17):** episodes follow the reference channel's newest look — toon-shaded three.js world
+> with ink outlines, warm sky, one-word white captions with shadow at ~70 % height, colour = state — built by us in
+> code; never their assets, logos or characters. The «مُخطَّط» blueprint identity below stays as the fallback
+> look for pure engineering explainers when the client asks for it.
+
 > **Status: FOUNDATION v2 (2026-12-17). Reference analysis NOT yet run — no reference videos have been received.**
 > ✅ = our decision, final. ⏳ = provisional default, to be replaced with measured values from `ANALYSIS_REPORT.md`
 > (method: skill step 0). Never present a ⏳ value as "what the references do".

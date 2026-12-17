@@ -1,0 +1,146 @@
+{
+ "tier2": [
+  {
+   "sheet": "tier2/w00_f00000-00105_hook.jpg",
+   "a": 0,
+   "b": 105,
+   "why": "hook",
+   "frames": 14
+  },
+  {
+   "sheet": "tier2/w01_f00244-00280_spike.jpg",
+   "a": 244,
+   "b": 280,
+   "why": "spike",
+   "frames": 5
+  },
+  {
+   "sheet": "tier2/w02_f00288-00326_spike+pan.jpg",
+   "a": 288,
+   "b": 326,
+   "why": "spike+pan",
+   "frames": 5
+  },
+  {
+   "sheet": "tier2/w03_f00354-00429_spike+cut.jpg",
+   "a": 354,
+   "b": 429,
+   "why": "spike+cut",
+   "frames": 10
+  },
+  {
+   "sheet": "tier2/w04_f00900-00930_pan.jpg",
+   "a": 900,
+   "b": 930,
+   "why": "pan",
+   "frames": 4
+  },
+  {
+   "sheet": "tier2/w05_f00936-00996_cut+pan+whip.jpg",
+   "a": 936,
+   "b": 996,
+   "why": "cut+pan+whip",
+   "frames": 8
+  },
+  {
+   "sheet": "tier2/w06_f01098-01158_cut+pan+whip.jpg",
+   "a": 1098,
+   "b": 1158,
+   "why": "cut+pan+whip",
+   "frames": 8
+  },
+  {
+   "sheet": "tier2/w07_f01228-01262_zoom.jpg",
+   "a": 1228,
+   "b": 1262,
+   "why": "zoom",
+   "frames": 5
+  },
+  {
+   "sheet": "tier2/w08_f01289-01334_pan.jpg",
+   "a": 1289,
+   "b": 1334,
+   "why": "pan",
+   "frames": 6
+  },
+  {
+   "sheet": "tier2/w09_f01368-01400_pan.jpg",
+   "a": 1368,
+   "b": 1400,
+   "why": "pan",
+   "frames": 4
+  },
+  {
+   "sheet": "tier2/w10_f01467-01505_pan.jpg",
+   "a": 1467,
+   "b": 1505,
+   "why": "pan",
+   "frames": 5
+  },
+  {
+   "sheet": "tier2/w11_f01521-01543_pan.jpg",
+   "a": 1521,
+   "b": 1543,
+   "why": "pan",
+   "frames": 3
+  },
+  {
+   "sheet": "tier2/w12_f01657-01717_cut+pan.jpg",
+   "a": 1657,
+   "b": 1717,
+   "why": "cut+pan",
+   "frames": 8
+  },
+  {
+   "sheet": "tier2/w13_f02181-02271_ending.jpg",
+   "a": 2181,
+   "b": 2271,
+   "why": "ending",
+   "frames": 12
+  }
+ ],
+ "tier3": [
+  {
+   "sheet": "tier3/w00_f00375-00435.jpg",
+   "a": 375,
+   "b": 435,
+   "why": "object-motion 1.35",
+   "frames": 60
+  },
+  {
+   "sheet": "tier3/w01_f00478-00538.jpg",
+   "a": 478,
+   "b": 538,
+   "why": "object-motion 0.62",
+   "frames": 60
+  },
+  {
+   "sheet": "tier3/w02_f01109-01169.jpg",
+   "a": 1109,
+   "b": 1169,
+   "why": "object-motion 0.97",
+   "frames": 60
+  },
+  {
+   "sheet": "tier3/w03_f01665-01725.jpg",
+   "a": 1665,
+   "b": 1725,
+   "why": "object-motion 1.27",
+   "frames": 60
+  },
+  {
+   "sheet": "tier3/w04_f02112-02172.jpg",
+   "a": 2112,
+   "b": 2172,
+   "why": "object-motion 0.63",
+   "frames": 60
+  },
+  {
+   "sheet": "tier3/w05_f02192-02252.jpg",
+   "a": 2192,
+   "b": 2252,
+   "why": "object-motion 0.77",
+   "frames": 60
+  }
+ ]
+}
